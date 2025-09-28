@@ -6,23 +6,25 @@ public class SuperMarket {
 
 
     public SuperMarket(Product bread, Product fruit, Product toiletPaper, Product cheese) {
-        this.bread = bread;
-        this.fruit = fruit;
-        this.toiletPaper = toiletPaper;
-        this.cheese = cheese;
+        this.bread = bread != null ? bread : new Product("bread", 0, 0);
+        this.fruit = fruit != null ? fruit : new Product("fruit", 0, 0);
+        this.toiletPaper = toiletPaper != null ? toiletPaper : new Product("toiletPaper", 0, 0);
+        this.cheese = cheese != null ? cheese : new Product("cheese", 0, 0);
     }
 
     public void buyBread(int amount) {
         buyItem(amount, "bread");
     }
 
-    public void buyFruit(int amount){
+    public void buyFruit(int amount) {
         buyItem(amount, "fruit");
     }
-    public void buyCheese(int amount){
+
+    public void buyCheese(int amount) {
         buyItem(amount, "cheese");
     }
-    public void buyToiletPaper(int amount){
+
+    public void buyToiletPaper(int amount) {
         buyItem(amount, "toiletPaper");
     }
 
